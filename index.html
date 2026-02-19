@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>justuff.shop – Premium Digital Shop</title>
+    <style>
+        :root {
+            --primary: #0066ff;
+            --primary-dark: #004ccc;
+            --bg: #ffffff;
+            --text: #111111;
+            --card-bg: #f8f9fc;
+            --shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        body.dark {
+            --primary: #4d9fff;
+            --primary-dark: #2e7fff;
+            --bg: #0f1117;
+            --text: #e0e0ff;
+            --card-bg: #1a1f2e;
+            --shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: background 0.4s ease, color 0.4s ease;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 1.4rem;
+        }
+
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .switch {
+            position: relative;
+            width: 52px;
+            height: 28px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0.4);
+            border-radius: 28px;
+            cursor: pointer;
+            transition: 0.35s;
+        }
+
+        .slider:before {
+            content: "";
+            position: absolute;
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.35s;
+        }
+
+        input:checked + .slider {
+            background: white;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        #promo {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #1a1a1a;
+            padding: 14px 22px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            z-index: 999;
+            animation: float 4.2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50%     { transform: translateY(-14px); }
+        }
+
+        main {
+            padding: 6rem 5% 8rem;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: clamp(2.2rem, 6vw, 3.4rem);
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+        }
+
+        .intro {
+            font-size: 1.15rem;
+            max-width: 680px;
+            margin: 0 auto 4rem;
+            opacity: 0.9;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2.4rem 1.8rem;
+            box-shadow: var(--shadow);
+            transition: all 0.55s cubic-bezier(0.23,1,0.32,1);
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: translateY(-14px);
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .card h3 {
+            font-size: 1.55rem;
+            margin-bottom: 0.9rem;
+            color: var(--primary);
+        }
+
+        #player { display: none; }
+
+        @media (max-width: 768px) {
+            main { padding: 5rem 6% 7rem; }
+            header { padding: 1rem 6%; }
+            .categories { gap: 1.6rem; }
+            #promo {
+                bottom: 16px;
+                right: 16px;
+                padding: 12px 18px;
+                font-size: 0.92rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>justuff.shop</h1>
+    <div class="controls">
+        <div class="toggle-group">
+            <span>Dark</span>
+            <label class="switch">
+                <input type="checkbox" id="dark-mode">
+                <span class="slider"></span>
+            </label>
+        </div>
+        <div class="toggle-group">
+            <span>Music</span>
+            <label class="switch">
+                <input type="checkbox" id="music" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+</header>
+
+<div id="promo">Use code <strong>JEEVAN.exe</strong> for 20% OFF</div>
+
+<main>
+    <h2>Welcome to justuff.shop</h2>
+    <p class="intro">Premium digital products, accounts, services & more — delivered fast & discreetly.</p>
+
+    <div class="categories">
+        <div class="card">
+            <h3>Streaming Services</h3>
+            <p>Netflix • Spotify • YouTube Premium • Disney+ • more</p>
+        </div>
+        <div class="card">
+            <h3>APKs</h3>
+            <p>Premium unlocked • MODs • Tweaked apps</p>
+        </div>
+        <div class="card">
+            <h3>Courses</h3>
+            <p>Udemy • Coursera • programming • design • business</p>
+        </div>
+        <div class="card">
+            <h3>Accounts</h3>
+            <p>Aged • Verified • Premium platform accounts</p>
+        </div>
+        <div class="card">
+            <h3>MultiProductive Services</h3>
+            <p>Automation • bots • productivity packs</p>
+        </div>
+        <div class="card">
+            <h3>Social Media</h3>
+            <p>Growth • followers • likes • management tools</p>
+        </div>
+    </div>
+</main>
+
+<div id="player"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+let ytPlayer;
+
+function onYouTubeIframeAPIReady() {
+    ytPlayer = new YT.Player('player', {
+        height: '0',
+        width: '0',
+        videoId: 'fbCtipc2mZs',
+        playerVars: {
+            autoplay: 1,
+            loop: 1,
+            playlist: 'fbCtipc2mZs',
+            controls: 0,
+            modestbranding: 1,
+            showinfo: 0,
+            rel: 0
+        },
+        events: { 'onReady': onPlayerReady }
+    });
+}
+
+function onPlayerReady(e) {
+    e.target.setVolume(10);   // very quiet background music
+    e.target.playVideo();
+}
+
+// Dark mode toggle
+document.getElementById('dark-mode').addEventListener('change', e => {
+    document.body.classList.toggle('dark', e.target.checked);
+});
+
+// Music toggle
+document.getElementById('music').addEventListener('change', e => {
+    if (ytPlayer) {
+        e.target.checked ? ytPlayer.playVideo() : ytPlayer.pauseVideo();
+    }
+});
+
+// Scroll reveal
+const cards = document.querySelectorAll('.card');
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.2, rootMargin: '0px 0px -100px 0px' });
+
+cards.forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>
